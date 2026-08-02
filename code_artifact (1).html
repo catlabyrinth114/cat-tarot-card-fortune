@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貓占卜星之門 - 互動塔羅牌占卜</title>
+    <!-- Tailwind CSS for rich modern layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for esoteric and mystical icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font - Inter & Playfair Display for mystical elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Noto+Serif+TC:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030008;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020105;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #06b6d4;
+            border-radius: 3px;
+        }
+        
+        /* 3D Card Flip Animation Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .rotate-y-180-reverse {
+            transform: rotateY(-180deg);
+        }
+        
+        /* Cyberpunk styling & high fashion gloss */
+        .cyber-glass {
+            background: rgba(4, 2, 8, 0.8);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+        }
+        .cyber-glass:hover {
+            border-color: rgba(6, 182, 212, 0.7);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 5px rgba(6, 182, 212, 0.5), 0 0 15px rgba(6, 182, 212, 0.3);
+        }
+        .neon-text-magenta {
+            text-shadow: 0 0 5px rgba(236, 72, 153, 0.5), 0 0 15px rgba(236, 72, 153, 0.3);
+        }
+
+        /* CARD SPARKING & TWINKLING EFFECTS */
+        @keyframes shimmerSweep {
+            0% { transform: translate(-100%, -100%) rotate(45deg); }
+            100% { transform: translate(150%, 150%) rotate(45deg); }
+        }
+        .shimmer-sweep {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 70%);
+            animation: shimmerSweep 3.5s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 10;
+        }
+        @keyframes sparkTwinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); filter: drop-shadow(0 0 1px rgba(6, 182, 212, 0.5)); }
+            50% { opacity: 1; transform: scale(1.3); filter: drop-shadow(0 0 8px rgba(6, 182, 212, 1)) drop-shadow(0 0 12px rgba(236, 72, 153, 0.8)); }
+        }
+        .animate-spark-twinkle {
+            animation: sparkTwinkle 2s infinite ease-in-out;
+        }
+        .sparkle-fast {
+            animation-duration: 1.1s;
+        }
+        .sparkle-slow {
+            animation-duration: 2.8s;
+        }
+        @keyframes neonSparkBorder {
+            0%, 100% { border-color: rgba(6, 182, 212, 0.4); box-shadow: 0 0 10px rgba(6, 182, 212, 0.2), inset 0 0 5px rgba(6, 182, 212, 0.1); }
+            50% { border-color: rgba(236, 72, 153, 0.8); box-shadow: 0 0 20px rgba(236, 72, 153, 0.6), inset 0 0 10px rgba(236, 72, 153, 0.3); }
+        }
+        .card-sparking-glow {
+            animation: neonSparkBorder 2.5s infinite ease-in-out;
+        }
+
+        /* HIGH-FASHION CYBER GLOW-ON-HOVER */
+        .hover-cyber-glow {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .hover-cyber-glow:hover {
+            border-color: #06b6d4 !important;
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.9), 
+                        0 0 50px rgba(236, 72, 153, 0.6), 
+                        inset 0 0 15px rgba(6, 182, 212, 0.4) !important;
+            filter: brightness(1.2) contrast(1.1);
+            transform: scale(1.05) translateY(-8px);
+            z-index: 50;
+        }
+
+        /* INTERACTIVE PRESS/SELECTED STATE GLOW */
+        .pressed-active-glow {
+            animation: pressedGlowPulse 1.8s infinite alternate ease-in-out !important;
+            border-color: #ec4899 !important;
+        }
+        
+        @keyframes pressedGlowPulse {
+            0% {
+                box-shadow: 0 0 15px rgba(236, 72, 153, 0.6), 
+                            0 0 30px rgba(6, 182, 212, 0.4),
+                            inset 0 0 10px rgba(236, 72, 153, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 40px rgba(236, 72, 153, 1), 
+                            0 0 75px rgba(6, 182, 212, 0.8),
+                            0 0 110px rgba(236, 72, 153, 0.5),
+                            inset 0 0 20px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        /* Shuffling keyframes */
+        @keyframes shuffleLeft {
+            0% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(-150px) rotate(-15deg) scale(1.05); z-index: 10; }
+            100% { transform: translateX(0) rotate(0deg); }
+        }
+        @keyframes shuffleRight {
+            0% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(150px) rotate(15deg) scale(1.05); z-index: 10; }
+            100% { transform: translateX(0) rotate(0deg); }
+        }
+        .animate-shuffle-left {
+            animation: shuffleLeft 0.8s ease-in-out;
+        }
+        .animate-shuffle-right {
+            animation: shuffleRight 0.8s ease-in-out;
+        }
+
+        /* Ambient floating elements */
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .animate-mystic-float {
+            animation: floating 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative bg-radial-dark">
+
+    <!-- Starry & Constellation Background Canvas -->
+    <canvas id="starfield" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="relative z-10 border-b border-purple-950/40 bg-black/40 backdrop-blur-md px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('main')">
+            <span class="text-3xl text-[#c5a85c] animate-pulse"><i class="fa-solid fa-cat"></i>🌙</span>
+            <div>
+                <h1 class="text-2xl font-cinzel font-bold text-glow-gold text-[#c5a85c] tracking-widest">NEKO STAR</h1>
+                <p class="text-xs tracking-widest text-purple-300">貓占卜星之門 · 互動塔羅牌占卜</p>
+            </div>
+        </div>
+        <nav class="flex items-center space-x-1 md:space-x-4">
+            <button onclick="switchTab('main')" id="nav-main" class="px-3 py-1.5 md:px-4 md:py-2 rounded-lg text-sm text-[#c5a85c] font-medium transition duration-300 bg-purple-950/40 border border-[#c5a85c]/40 shadow-sm"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>開啟占卜</button>
+            <button onclick="switchTab('encyclopedia')" id="nav-encyclopedia" class="px-3 py-1.5 md:px-4 md:py-2 rounded-lg text-sm text-gray-300 hover:text-white transition duration-300"><i class="fa-solid fa-book-sparkles mr-2"></i>大牌典籍</button>
+            <button onclick="switchTab('journal')" id="nav-journal" class="px-3 py-1.5 md:px-4 md:py-2 rounded-lg text-sm text-gray-300 hover:text-white transition duration-300"><i class="fa-solid fa-scroll mr-2"></i>占卜日記</button>
+        </nav>
+        <div class="flex items-center space-x-3">
+            <button onclick="toggleMusic()" class="p-2.5 rounded-full bg-purple-950/40 border border-purple-500/20 text-purple-300 hover:text-white hover:border-purple-400 transition-all duration-300" title="切換心靈冥想音樂">
+                <i id="music-icon" class="fa-solid fa-volume-xmark text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Wrapper -->
+    <main class="relative z-10 flex-grow w-full max-w-7xl mx-auto px-4 py-8 flex flex-col justify-center">
+        
+        <!-- ================= TAB: DIVINATION SCREEN ================= -->
+        <div id="tab-main" class="tab-content flex flex-col items-center">
+            
+            <!-- Step 1: Select Spread -->
+            <div id="spread-selector" class="w-full max-w-4xl text-center animate-mystic-float mt-4">
+                <div class="mb-10 text-center">
+                    <span class="text-xs uppercase tracking-widest text-[#c5a85c] font-cinzel border-b border-[#c5a85c]/40 pb-1">Select Your Spread</span>
+                    <h2 class="text-3xl md:text-5xl font-cinzel font-extrabold mt-3 text-white tracking-wide">選擇您的心靈牌陣</h2>
+                    <p class="text-gray-400 mt-3 text-sm md:text-base max-w-xl mx-auto">靜心冥想您當前面臨的問題，選擇最適合的牌陣，讓命運的星寰為您揭示道路。</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4">
+                    <!-- Spread Card 1 -->
+                    <div onclick="selectSpread('single')" class="group relative bg-[#0c0818]/80 border border-purple-900/60 rounded-2xl p-6 cursor-pointer hover:border-[#c5a85c] transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between h-[250px] overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 text-purple-950/20 text-9xl font-cinzel select-none group-hover:text-purple-900/20 transition-all duration-500">I</div>
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center mb-4 group-hover:bg-[#c5a85c]/20 group-hover:border-[#c5a85c]/50 transition-all">
+                                <i class="fa-solid fa-sparkles text-[#c5a85c] text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-[#c5a85c] transition-colors">單牌指引</h3>
+                            <p class="text-xs text-[#c5a85c] tracking-widest font-cinzel mt-1">THE ONE CARD</p>
+                            <p class="text-gray-400 text-xs mt-3 leading-relaxed">最直接的能量指引。適合每日運勢、速決是非、或釐清此時此刻核心思維。</p>
+                        </div>
+                        <span class="text-xs text-purple-400 group-hover:text-[#c5a85c] font-medium transition-colors">點擊開啟占卜 <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+
+                    <!-- Spread Card 2 -->
+                    <div onclick="selectSpread('three')" class="group relative bg-[#0c0818]/80 border border-purple-900/60 rounded-2xl p-6 cursor-pointer hover:border-[#c5a85c] transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between h-[250px] overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 text-purple-950/20 text-9xl font-cinzel select-none group-hover:text-purple-900/20 transition-all duration-500">III</div>
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center mb-4 group-hover:bg-[#c5a85c]/20 group-hover:border-[#c5a85c]/50 transition-all">
+                                <i class="fa-solid fa-timeline text-[#c5a85c] text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-[#c5a85c] transition-colors">時間流之牌</h3>
+                            <p class="text-xs text-[#c5a85c] tracking-widest font-cinzel mt-1">PAST · PRESENT · FUTURE</p>
+                            <p class="text-gray-400 text-xs mt-3 leading-relaxed">洞察時間洪流。探索問題的起因（過去）、現狀（現在）與潛在走向（未來）。</p>
+                        </div>
+                        <span class="text-xs text-purple-400 group-hover:text-[#c5a85c] font-medium transition-colors">點擊開啟占卜 <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+
+                    <!-- Spread Card 3 -->
+                    <div onclick="selectSpread('love')" class="group relative bg-[#0c0818]/80 border border-purple-900/60 rounded-2xl p-6 cursor-pointer hover:border-[#c5a85c] transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between h-[250px] overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 text-purple-950/20 text-9xl font-cinzel select-none group-hover:text-purple-900/20 transition-all duration-500">VI</div>
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center mb-4 group-hover:bg-[#c5a85c]/20 group-hover:border-[#c5a85c]/50 transition-all">
+                                <i class="fa-solid fa-heart text-[#c5a85c] text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-[#c5a85c] transition-colors">星河之戀牌陣</h3>
+                            <p class="text-xs text-[#c5a85c] tracking-widest font-cinzel mt-1">THE LOVERS SPREAD</p>
+                            <p class="text-gray-400 text-xs mt-3 leading-relaxed">深入探析關係。揭示您在愛中的盲點、伴侶內心的投射，以及未來的契合軌跡。</p>
+                        </div>
+                        <span class="text-xs text-purple-400 group-hover:text-[#c5a85c] font-medium transition-colors">點擊開啟占卜 <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+
+                    <!-- Spread Card 4 -->
+                    <div onclick="selectSpread('career')" class="group relative bg-[#0c0818]/80 border border-purple-900/60 rounded-2xl p-6 cursor-pointer hover:border-[#c5a85c] transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between h-[250px] overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 text-purple-950/20 text-9xl font-cinzel select-none group-hover:text-purple-900/20 transition-all duration-500">X</div>
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-950/60 border border-purple-500/30 flex items-center justify-center mb-4 group-hover:bg-[#c5a85c]/20 group-hover:border-[#c5a85c]/50 transition-all">
+                                <i class="fa-solid fa-compass text-[#c5a85c] text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-[#c5a85c] transition-colors">啟星事業牌陣</h3>
+                            <p class="text-xs text-[#c5a85c] tracking-widest font-cinzel mt-1">PATH TO SUCCESS</p>
+                            <p class="text-gray-400 text-xs mt-3 leading-relaxed">專注事業與追求。解構當前的真實狀態、眼前的潛在障礙與最終通往成功的良策。</p>
+                        </div>
+                        <span class="text-xs text-purple-400 group-hover:text-[#c5a85c] font-medium transition-colors">點擊開啟占卜 <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Meditation, Shuffling and Drawing Deck -->
+            <div id="divination-deck" class="hidden w-full max-w-6xl text-center flex flex-col items-center">
+                <!-- Back Button -->
+                <button onclick="resetDivination()" class="self-start text-[#c5a85c] hover:text-white transition flex items-center space-x-2 text-sm mb-6 bg-purple-950/20 border border-purple-900/55 px-4 py-2 rounded-lg">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>返回重新選擇牌陣</span>
+                </button>
+
+                <h2 id="current-spread-title" class="text-3xl font-cinzel font-bold text-white mb-1">-</h2>
+                <p id="current-spread-desc" class="text-gray-400 text-sm mb-8 max-w-xl">-</p>
+
+                <!-- Divination State Message -->
+                <div id="deck-action-status" class="mb-4 text-purple-300 tracking-wider text-sm font-semibold animate-pulse">
+                    ※ 閉上雙眼並在腦中默念心事，完成後點擊下方的「儀式性洗牌」
+                </div>
+
+                <!-- Deck Interactivity Area -->
+                <div class="relative w-full min-h-[380px] flex items-center justify-center mb-10">
+                    
+                    <!-- Shuffling Animated Pile -->
+                    <div id="deck-shuffle-pile" class="relative w-44 h-72 cursor-pointer flex items-center justify-center">
+                        <!-- Simulated Cards in Stack -->
+                        <div class="absolute w-44 h-72 bg-gradient-to-br from-[#1c1335] to-[#0c0818] border-2 border-[#c5a85c]/70 rounded-xl shadow-2xl flex items-center justify-center transform rotate-1">
+                            <div class="absolute inset-2 border border-dotted border-[#c5a85c]/40 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl text-[#c5a85c]/60"><i class="fa-solid fa-moon"></i></span>
+                            </div>
+                        </div>
+                        <div class="absolute w-44 h-72 bg-gradient-to-br from-[#1c1335] to-[#0c0818] border-2 border-[#c5a85c]/70 rounded-xl shadow-2xl flex items-center justify-center transform -rotate-1 translate-x-1 translate-y-1">
+                            <div class="absolute inset-2 border border-dotted border-[#c5a85c]/40 rounded-lg flex items-center justify-center"></div>
+                        </div>
+                        <div id="shuffle-card-l" class="absolute w-44 h-72 bg-gradient-to-br from-[#1c1335] to-[#0c0818] border-2 border-[#c5a85c]/70 rounded-xl shadow-2xl flex items-center justify-center transform translate-x-[-2px]">
+                            <div class="absolute inset-2 border border-dotted border-[#c5a85c]/40 rounded-lg flex items-center justify-center"></div>
+                        </div>
+                        <div id="shuffle-card-r" class="absolute w-44 h-72 bg-gradient-to-br from-[#1c1335] to-[#0c0818] border-2 border-[#c5a85c]/70 rounded-xl shadow-2xl flex items-center justify-center transform translate-x-[2px]">
+                            <div class="absolute inset-2 border border-dotted border-[#c5a85c]/40 rounded-lg flex items-center justify-center">
+                                <span class="text-3xl text-glow-gold text-[#c5a85c]"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expanded Card Fan to Choose From (Will render dynamically) -->
+                    <div id="deck-draw-fan" class="hidden relative w-full flex-wrap justify-center gap-2 max-w-5xl px-4 select-none">
+                        <!-- Cards dynamically injected here -->
+                    </div>
+                </div>
+
+                <!-- Control Button -->
+                <div class="flex flex-col items-center space-y-4">
+                    <button id="btn-shuffle" onclick="performShuffle()" class="relative px-8 py-3.5 bg-gradient-to-r from-purple-900 to-[#c5a85c] text-white font-bold rounded-xl shadow-lg border border-[#c5a85c]/50 transition-all duration-300 hover:brightness-110 active:scale-95 text-lg tracking-widest">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>開始神秘洗牌
+                    </button>
+                    <p id="deck-instruction" class="text-gray-400 text-xs">點擊洗牌鈕啟動塔羅磁場重整。洗牌後方可進行抽牌。</p>
+                </div>
+            </div>
+
+            <!-- Step 3: Spread Revealed & Details Panel -->
+            <div id="divination-result" class="hidden w-full max-w-6xl flex flex-col items-center">
+                
+                <!-- Spread Layout Grid -->
+                <div id="spread-board" class="w-full py-8 flex flex-wrap justify-center gap-8 md:gap-12 mb-12">
+                    <!-- Cards are rendered and flipped here dynamically -->
+                </div>
+
+                <!-- Interpretation Details Center -->
+                <div id="interpretations-panel" class="w-full max-w-4xl bg-gradient-to-b from-[#0e0a1f]/95 to-[#05020c]/98 border border-[#c5a85c]/30 rounded-2xl p-6 md:p-10 shadow-2xl relative mb-12">
+                    <!-- Mystic Corner Ornaments -->
+                    <div class="absolute top-4 left-4 text-xs text-[#c5a85c]/30 font-cinzel">✥</div>
+                    <div class="absolute top-4 right-4 text-xs text-[#c5a85c]/30 font-cinzel">✥</div>
+                    <div class="absolute bottom-4 left-4 text-xs text-[#c5a85c]/30 font-cinzel">✥</div>
+                    <div class="absolute bottom-4 right-4 text-xs text-[#c5a85c]/30 font-cinzel">✥</div>
+
+                    <div class="text-center mb-8 border-b border-[#c5a85c]/20 pb-6">
+                        <span class="text-xs uppercase tracking-widest text-[#c5a85c]">Celestial Oracle Reading</span>
+                        <h3 class="text-2xl md:text-3xl font-semibold mt-2 text-glow-gold text-[#c5a85c]">星天神諭解碼</h3>
+                    </div>
+
+                    <!-- Tabs/List for drawn cards explanation -->
+                    <div id="interpretation-cards-list" class="space-y-8">
+                        <!-- Dynamically filled with detailed interpretations -->
+                    </div>
+
+                    <!-- Journal Form to Save -->
+                    <div class="mt-12 border-t border-purple-950/60 pt-8">
+                        <h4 class="text-lg font-semibold text-white mb-3 flex items-center">
+                            <i class="fa-solid fa-pen-nib text-[#c5a85c] mr-2"></i>刻印此占卜至命運日記
+                        </h4>
+                        <p class="text-xs text-gray-400 mb-4">輸入您這次占卜的問題與當下內心的感悟，以便未來翻閱印證。</p>
+                        <div class="flex flex-col md:flex-row gap-4 items-stretch">
+                            <div class="flex-grow">
+                                <input type="text" id="journal-question" placeholder="輸入您占卜的問題 (例：下半年的事業發展、我與對方的關係前景...)" class="w-full bg-[#120e24] border border-purple-900 rounded-lg px-4 py-3 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-[#c5a85c] transition" />
+                                <textarea id="journal-note" placeholder="記錄當下的感悟 or 筆記 (選填)..." class="w-full bg-[#120e24] border border-purple-900 rounded-lg px-4 py-3 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-[#c5a85c] transition mt-2 h-20 resize-none"></textarea>
+                            </div>
+                            <button onclick="saveCurrentReading()" class="px-6 py-4 bg-[#c5a85c]/20 hover:bg-[#c5a85c]/30 border border-[#c5a85c] text-[#c5a85c] hover:text-white rounded-lg font-medium transition duration-300 flex flex-col justify-center items-center text-center gap-1">
+                                <i class="fa-solid fa-floppy-disk text-xl"></i>
+                                <span class="text-xs">封存占卜</span>
+                            </button>
+                        </div>
+                        <div id="journal-save-status" class="mt-2 text-xs text-emerald-400 hidden">
+                            <i class="fa-solid fa-circle-check mr-1"></i>占卜結果已永久記錄至日記！
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Options -->
+                <div class="flex flex-wrap gap-4 mb-8">
+                    <button onclick="resetDivination()" class="px-6 py-3 bg-purple-950/40 border border-purple-850/50 hover:bg-[#c5a85c]/20 hover:border-[#c5a85c] hover:text-[#c5a85c] text-purple-300 rounded-xl text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-arrows-rotate mr-2"></i>重新開啟新占卜
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= TAB: ENCYCLOPEDIA ================= -->
+        <div id="tab-encyclopedia" class="tab-content hidden flex flex-col items-center">
+            <div class="w-full max-w-5xl text-center mb-8">
+                <span class="text-xs uppercase tracking-widest text-[#c5a85c] font-cinzel border-b border-[#c5a85c]/40 pb-1">Tarot Encyclopedia</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">阿爾克那大牌典籍</h2>
+                <p class="text-gray-400 text-sm mt-3">在此細細瀏覽 22 張經典大阿爾克那（Major Arcana）牌面設計與象徵智慧。</p>
+            </div>
+
+            <!-- Encyclopedia Grid -->
+            <div id="encyclopedia-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 w-full">
+                <!-- Cards dynamically loaded -->
+            </div>
+            
+            <!-- Encyclopedia Details Overlay (Modal-like) -->
+            <div id="encyclopedia-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+                <div class="relative w-full max-w-3xl bg-[#0c0818] border border-[#c5a85c]/40 rounded-3xl p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+                    <button onclick="closeEncyclopediaModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                    
+                    <div class="flex flex-col md:flex-row gap-8 items-center" id="encyclopedia-modal-content">
+                        <!-- Dynamic Info Injection -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB: JOURNAL SCREEN ================= -->
+        <div id="tab-journal" class="tab-content hidden flex flex-col items-center">
+            <div class="w-full max-w-4xl text-center mb-8">
+                <span class="text-xs uppercase tracking-widest text-[#c5a85c] font-cinzel border-b border-[#c5a85c]/40 pb-1">Your Arcane Chronicles</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">命運軌跡之日記</h2>
+                <p class="text-gray-400 text-sm mt-3">這裡記載著您與星寰共鳴的每一次指引與軌跡，時常翻看將有更深切的體悟。</p>
+            </div>
+
+            <div class="w-full max-w-4xl">
+                <!-- Actions -->
+                <div class="flex justify-between items-center mb-6">
+                    <span id="journal-count" class="text-sm text-[#c5a85c]">共 0 篇占卜記錄</span>
+                    <button onclick="clearJournal()" class="text-xs text-red-400 hover:text-red-300 transition flex items-center gap-1.5 px-3 py-1.5 bg-red-950/20 border border-red-900/30 rounded-lg">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>清空所有日記</span>
+                    </button>
+                </div>
+
+                <!-- History list -->
+                <div id="journal-list" class="space-y-6">
+                    <!-- Render dynamic past readings -->
+                    <div class="text-center py-16 bg-[#0c0818]/40 border border-purple-950/40 rounded-2xl">
+                        <p class="text-gray-500 text-sm"><i class="fa-solid fa-snowflake text-4xl mb-4 block text-purple-900/40"></i>目前尚無任何占卜日記。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-purple-950/40 bg-black/60 px-6 py-6 text-center text-xs text-gray-500">
+        <p class="mb-2">© 2026 貓占卜星之門. 由宇宙貓咪秘境及命運智慧驅動 🐾</p>
+        <p class="text-purple-400/60">占卜結果旨在激發心靈覺察與思考，生命之鑰始終掌握在您自己手中。</p>
+    </footer>
+
+    <script>
+        // --- 22 MAJOR ARCANA FULL DATABASE ---
+        const TAROT_CARDS = [
+            {
+                id: 0,
+                name: "愚人",
+                eng: "The Fool",
+                keywordsUp: ["自由", "開端", "冒險", "直覺", "無限可能"],
+                keywordsRev: ["輕率", "魯莽", "停滯", "不負責任", "猶豫"],
+                descriptionUp: "愚人代表冒險的開始、無限的潛能與無憂無慮的勇氣。他毫無防備地站在懸崖邊，象徵對生命旅程全然的信任與天真，這是不受世俗拘束的靈魂起點。",
+                descriptionRev: "逆位時代表缺乏計畫的魯莽行事、虛耗精力或逃避責任。此時的起步可能過於盲目，提醒您需要暫停下來，仔細審視即將踏入的邊緣。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="fool-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7e22ce" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#fool-g)"/><path d="M50 110 L50 20 L50 20 L42 28 M50 20 L58 28" stroke="#c5a85c" stroke-width="1.5" stroke-linecap="round"/><circle cx="50" cy="20" r="4" fill="#c5a85c"/><circle cx="50" cy="80" r="18" stroke="#c5a85c" stroke-width="1" fill="none" stroke-dasharray="2 2"/><path d="M50 62 L42 85 L58 85 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/><circle cx="50" cy="110" r="6" fill="#c5a85c" opacity="0.8"/><circle cx="50" cy="122" r="3" fill="#c5a85c" opacity="0.6"/><circle cx="50" cy="130" r="1.5" fill="#c5a85c" opacity="0.4"/></svg>`
+            },
+            {
+                id: 1,
+                name: "魔術師",
+                eng: "The Magician",
+                keywordsUp: ["創造力", "專注", "意志力", "顯化", "卓越技巧"],
+                keywordsRev: ["欺騙", "幻滅", "才能受阻", "操縱", "動機不純"],
+                descriptionUp: "魔術師連結天與地，掌握土、風、水、火四大元素，象徵將構想化為現實的顯化能力。他具有卓越的集中力與創造性天賦，能化無為有。",
+                descriptionRev: "逆位表示能量或才華的濫用、不合常理的自我操縱或虛幻不實的承諾。可能有人正利用話術誤導您，或是您低估了自己的潛在能力。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="mag-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ef4444" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#mag-g)"/><path d="M35 50 Q50 35 65 50 Q50 65 35 50 Z" stroke="#c5a85c" stroke-width="1.5" fill="none"/><circle cx="35" cy="50" r="2" fill="#c5a85c"/><circle cx="65" cy="50" r="2" fill="#c5a85c"/><line x1="50" y1="25" x2="50" y2="75" stroke="#c5a85c" stroke-width="1.5"/><line x1="25" y1="50" x2="75" y2="50" stroke="#c5a85c" stroke-width="1.5"/><circle cx="50" cy="110" r="14" stroke="#c5a85c" stroke-width="1" fill="none"/><polygon points="50,100 58,115 42,115" fill="#c5a85c"/></svg>`
+            },
+            {
+                id: 2,
+                name: "女祭司",
+                eng: "The High Priestess",
+                keywordsUp: ["潛意識", "直覺", "神秘學", "內在平靜", "智慧"],
+                keywordsRev: ["表面化", "忽視直覺", "秘密揭露", "冷漠", "迷信"],
+                descriptionUp: "女祭司靜坐於黑白兩柱之間，掌握神祕學智慧的捲軸，代表潛意識、直覺以及等待顯現的奧秘。她提醒我們傾聽微弱但堅定的內心聲音。",
+                descriptionRev: "逆位意味著生活可能過於被動、忽視了自己的第六感，或是被隱藏的秘密所困擾。這代表是時候走出內在象牙塔，尋求客觀事實了。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="hp-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#hp-g)"/><line x1="25" y1="30" x2="25" y2="120" stroke="#f3f4f6" stroke-width="3"/><line x1="75" y1="30" x2="75" y2="120" stroke="#1f2937" stroke-width="3"/><path d="M40 75 A10 10 0 1 1 60 75" fill="none" stroke="#c5a85c" stroke-width="1.5"/><circle cx="50" cy="55" r="12" stroke="#c5a85c" stroke-width="1.5" fill="none"/><path d="M40 55 L60 55" stroke="#c5a85c" stroke-width="1"/></svg>`
+            },
+            {
+                id: 3,
+                name: "皇后",
+                eng: "The Empress",
+                keywordsUp: ["豐盛", "母性", "大自然", "孕育", "美感"],
+                keywordsRev: ["依賴", "窒息的愛", "創造力匱乏", "家庭糾紛", "奢侈"],
+                descriptionUp: "皇后端坐於麥田之中，頭戴星辰皇冠，象徵大地母親與極致的豐盛富足。她代表孕育、生命的繁衍、藝術的靈感，以及對自我的慈愛滋養。",
+                descriptionRev: "逆位意味著創造力枯竭、過度保護或控制他人。可能您感到窒息，或者對家人的情感依賴過深。提示需重建自己的心理邊界與獨立性。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="empress-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#10b981" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#empress-g)"/><path d="M50 20 L30 55 L70 55 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/><circle cx="50" cy="45" r="5" fill="#c5a85c"/><circle cx="30" cy="110" r="15" stroke="#c5a85c" stroke-width="1" fill="none" stroke-dasharray="3 3"/><circle cx="70" cy="110" r="15" stroke="#c5a85c" stroke-width="1" fill="none" stroke-dasharray="3 3"/><path d="M50 70 L50 120" stroke="#c5a85c" stroke-width="2"/><path d="M40 90 L60 90" stroke="#c5a85c" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 4,
+                name: "皇帝",
+                eng: "The Emperor",
+                keywordsUp: ["權威", "秩序", "保護", "意志", "實用主義"],
+                keywordsRev: ["控制欲", "冷酷", "專橫", "固執", "混難"],
+                descriptionUp: "皇帝代表社會法典、架構與保護性的權威。他以堅毅的意志建立起帝國的秩序，象徵理性主導的控制、決斷力與現實層面的安全保障。",
+                descriptionRev: "逆位警示著暴政、過度控制或固執己見。此時秩序變成了令人透不過氣的枷鎖，代表您正面對強權壓迫，或者自己過於頑固不化。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="emp-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#emp-g)"/><rect x="35" y="40" width="30" height="70" rx="3" fill="none" stroke="#c5a85c" stroke-width="2"/><path d="M30 30 L50 15 L70 30 L50 45 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/><circle cx="50" cy="15" r="3" fill="#c5a85c"/><line x1="20" y1="110" x2="80" y2="110" stroke="#c5a85c" stroke-width="3"/></svg>`
+            },
+            {
+                id: 5,
+                name: "教皇",
+                eng: "The Hierophant",
+                keywordsUp: ["傳統", "體制", "教育", "精神指引", "結盟"],
+                keywordsRev: ["叛逆", "教條主義", "反傳統", "個人信念", "被束縛"],
+                descriptionUp: "教皇傳承神聖傳統與體制教育。他代表社會價值、道德體系，以及精神心靈層面的權威導師，引導尋求者與社會和更高的智慧體系結盟。",
+                descriptionRev: "逆位代表擺脫束縛、挑戰傳統，或是遭遇了偽善教條的限制。這是一段打破常規、依據內在真心而非外部規則行事的探索期。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="hiero-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#d97706" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#hiero-g)"/><path d="M50 20 L50 120" stroke="#c5a85c" stroke-width="2"/><path d="M35 45 L65 45" stroke="#c5a85c" stroke-width="2"/><path d="M30 65 L70 65" stroke="#c5a85c" stroke-width="2"/><path d="M40 85 L60 85" stroke="#c5a85c" stroke-width="2"/><circle cx="50" cy="120" r="6" fill="#c5a85c"/><circle cx="20" cy="120" r="4" fill="none" stroke="#c5a85c" stroke-width="1"/><circle cx="80" cy="120" r="4" fill="none" stroke="#c5a85c" stroke-width="1"/></svg>`
+            },
+            {
+                id: 6,
+                name: "戀人",
+                eng: "The Lovers",
+                keywordsUp: ["和諧", "選擇", "親密關係", "價值觀契合", "信任"],
+                keywordsRev: ["不和諧", "失衡", "錯誤抉擇", "價值觀衝突", "不信任"],
+                descriptionUp: "戀人代表深度的靈魂契合、心靈和諧以及人生關鍵的重大選擇。它描繪的不僅是愛情的吸引，更是內在陰陽能量的極致平衡與靈魂誓言。",
+                descriptionRev: "逆位暗示人際關係的失衡、內心價值觀的衝突，或是做了與直覺相違背的抉擇。提醒您應當重新審視親密關係並回歸真實自我。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="love-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ec4899" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#love-g)"/><path d="M12 55 C 12 30, 50 30, 50 55 C 50 30, 88 30, 88 55 C 88 85, 50 110, 50 110 C 50 110, 12 85, 12 55 Z" fill="none" stroke="#c5a85c" stroke-width="2"/><line x1="50" y1="55" x2="50" y2="105" stroke="#c5a85c" stroke-width="1" stroke-dasharray="3 3"/><circle cx="50" cy="20" r="4" fill="#c5a85c"/></svg>`
+            },
+            {
+                id: 7,
+                name: "戰車",
+                eng: "The Chariot",
+                keywordsUp: ["意志力", "勝利", "克服障礙", "專注前行", "自我掌控"],
+                keywordsRev: ["失控", "方向偏離", "侵略性", "意志消沉", "挫折"],
+                descriptionUp: "戰車御者手握韁繩掌控黑白雙面人面獅身獸，依靠強大意志力讓相互衝突的能量協調。這代表以勇氣與高度自律攻克前進道路上的險阻。",
+                descriptionRev: "逆位預示著局勢失控、迷失正確方向、或者面臨內外衝突的卡關困局。警告您不可強行推進，此時更需靜心重整前進的核心初衷。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="cha-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#cha-g)"/><rect x="25" y="60" width="50" height="40" rx="3" fill="none" stroke="#c5a85c" stroke-width="2"/><circle cx="35" cy="115" r="10" fill="none" stroke="#c5a85c" stroke-width="2"/><circle cx="65" cy="115" r="10" fill="none" stroke="#c5a85c" stroke-width="2"/><path d="M50 20 L35 55 L65 55 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 8,
+                name: "力量",
+                eng: "Strength",
+                keywordsUp: ["內心力量", "勇氣", "包容", "耐性", "馴服野性"],
+                keywordsRev: ["自我懷疑", "軟弱", "暴力傾向", "情緒失控", "無力感"],
+                descriptionUp: "一位女性溫柔且毫無畏懼地撫摸、馴服威猛獅子。她展現的不是肉體上的武力，而是慈悲、勇氣、寬恕與非凡的內在意志力。",
+                descriptionRev: "逆位透露出自我懷疑的無力感、或者是粗暴粗野行為的代名詞。暗示您內在的獸性與焦慮正逐漸失控，應當深呼吸，以溫柔自省重拾平靜。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="str-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ca8a04" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#str-g)"/><circle cx="50" cy="40" r="12" fill="none" stroke="#c5a85c" stroke-width="1.5"/><path d="M40 90 Q50 65 60 90 Q50 115 40 90 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/><circle cx="40" cy="90" r="2" fill="#c5a85c"/><circle cx="60" cy="90" r="2" fill="#c5a85c"/><path d="M40 30 Q50 20 60 30" fill="none" stroke="#c5a85c" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 9,
+                name: "隱士",
+                eng: "The Hermit",
+                keywordsUp: ["內省", "孤獨", "智慧引導", "尋求真相", "沉澱"],
+                keywordsRev: ["孤立", "逃避現實", "偏執", "拒絕建議", "重返塵世"],
+                descriptionUp: "隱士手持微亮提燈在孤寂雪山上緩步前行。這不代表憂鬱，而是主動尋求寂靜以向內探尋。提燈象徵直覺、引路微光與永恆不熄的真理。",
+                descriptionRev: "逆位警示您可能陷入封閉自我的孤僻狀態，淪為對現實的消極逃避。需要分辨內省與拒絕社交的界線，適時敞開心房接納他人的提攜。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="her-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4b5563" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#her-g)"/><path d="M45 40 Q55 25 50 65 L50 120" fill="none" stroke="#c5a85c" stroke-width="1.5"/><polygon points="30,80 30,50 42,65" fill="none" stroke="#c5a85c" stroke-width="1.5"/><circle cx="30" cy="50" r="4" fill="#c5a85c"/><circle cx="30" cy="50" r="8" fill="none" stroke="#c5a85c" stroke-width="0.5" stroke-dasharray="2 2"/></svg>`
+            },
+            {
+                id: 10,
+                name: "命運之輪",
+                eng: "Wheel of Fortune",
+                keywordsUp: ["轉機", "運氣", "命運抉擇", "生命循環", "重大契機"],
+                keywordsRev: ["厄運", "抵制改變", "不良循環", "外部不可控", "順應天命"],
+                descriptionUp: "古老巨輪在星寰深處旋轉，象徵萬事萬物周而復始的自然規律。它帶來全新的重大轉機與好運，提醒我們在顛峰與谷底皆能泰然處之。",
+                descriptionRev: "逆位預示生活步入瓶頸、面臨短暫的外部阻礙，或是一再重蹈覆轍。這也提醒您，與其埋怨命運，不如跳出慣性邏輯，順應自然的變遷。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="wof-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#eab308" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#wof-g)"/><circle cx="50" cy="75" r="30" fill="none" stroke="#c5a85c" stroke-width="2"/><circle cx="50" cy="75" r="10" fill="none" stroke="#c5a85c" stroke-width="1"/><line x1="50" y1="35" x2="50" y2="115" stroke="#c5a85c" stroke-width="1"/><line x1="10" y1="75" x2="90" y2="75" stroke="#c5a85c" stroke-width="1"/><line x1="22" y1="47" x2="78" y2="103" stroke="#c5a85c" stroke-width="1"/><line x1="22" y1="103" x2="78" y2="47" stroke="#c5a85c" stroke-width="1"/></svg>`
+            },
+            {
+                id: 11,
+                name: "正義",
+                eng: "Justice",
+                keywordsUp: ["公正", "真相", "因果業力", "合理抉擇", "誠實"],
+                keywordsRev: ["不公", "逃避責任", "偏見", "苛責", "虛偽"],
+                descriptionUp: "正義使者一手握天平衡量事理，一手持利劍斬斷幻象。她代表著因果業力與完全的中立理性，提醒我們要為自己的所作所為負起絕對責任。",
+                descriptionRev: "逆位代表生活可能遭遇不公對待，或是自我行事失衡、拒絕面對事情的本質與錯誤。別試圖欺騙自己，請勇敢為決策付出代價。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="jus-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#14b8a6" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#jus-g)"/><line x1="50" y1="20" x2="50" y2="100" stroke="#c5a85c" stroke-width="2"/><line x1="25" y1="45" x2="75" y2="45" stroke="#c5a85c" stroke-width="3"/><line x1="25" y1="45" x2="25" y2="75" stroke="#c5a85c" stroke-width="1"/><line x1="75" y1="45" x2="75" y2="75" stroke="#c5a85c" stroke-width="1"/><path d="M20 75 Q25 80 30 75 Z" fill="#c5a85c"/><path d="M70 75 Q75 80 80 75 Z" fill="#c5a85c"/><path d="M45 100 L55 100 L50 130 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 12,
+                name: "倒吊人",
+                eng: "The Hanged Man",
+                keywordsUp: ["換位思考", "犧牲", "靜止等待", "開悟", "無條件奉獻"],
+                keywordsRev: ["無謂犧牲", "原地踏步", "拖延症", "思想偏狹", "抗拒轉變"],
+                descriptionUp: "倒吊人倒掛於生命之樹上，卻神態自若。這象徵通過主動的靜止、退讓與靈魂的換位思考，在看似進退兩難的處境中獲得全新的智慧開悟。",
+                descriptionRev: "逆位象徵您正陷入毫無成效的自我拖延，或是因不願改變固有偏見而空作無謂的犧牲。是時候雙腳著地，採取具體的破局行動了。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="hang-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#hang-g)"/><path d="M20 20 L80 20 M50 20 L50 90" stroke="#c5a85c" stroke-width="2"/><path d="M50 40 L65 55 L50 70 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/><line x1="50" y1="55" x2="35" y2="85" stroke="#c5a85c" stroke-width="1.5"/><circle cx="50" cy="110" r="10" fill="none" stroke="#c5a85c" stroke-width="1"/><path d="M45 110 Q50 120 55 110" stroke="#c5a85c" stroke-width="1"/></svg>`
+            },
+            {
+                id: 13,
+                name: "死神",
+                eng: "Death",
+                keywordsUp: ["結束與起點", "徹底蛻變", "破舊立新", "解放", "痛苦但必要"],
+                keywordsRev: ["抗拒轉變", "苟延殘喘", "慢性折磨", "沈溺過去", "新生受阻"],
+                descriptionUp: "死神代表生命不可抗拒的劇烈變革。這不是肉體消亡的惡兆，而是強烈宣告舊體系的徹底終結、騰出土壤、迎接即將綻放的嶄新生機。",
+                descriptionRev: "逆位警示您正因眷戀過去，在腐壞不健康的局勢中勉強支撐。越拖延痛苦越漫長，請勇敢放手讓不再服務於您的事物在生命中淡去。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="death-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000000" stop-opacity="0.8"/><stop offset="100%" stop-color="#2a085c" stop-opacity="0.2"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#death-g)"/><path d="M30 120 L45 35 Q55 20 80 15" fill="none" stroke="#c5a85c" stroke-width="2"/><path d="M45 35 Q15 65 30 120 Z" fill="none" stroke="#c5a85c" stroke-width="1"/><circle cx="50" cy="65" r="12" fill="none" stroke="#c5a85c" stroke-width="1.5"/><line x1="42" y1="60" x2="46" y2="60" stroke="#c5a85c"/><line x1="54" y1="60" x2="58" y2="60" stroke="#c5a85c"/><path d="M44 71 Q50 75 56 71" stroke="#c5a85c"/></svg>`
+            },
+            {
+                id: 14,
+                name: "節制",
+                eng: "Temperance",
+                keywordsUp: ["融合", "協調平衡", "淨化", "耐性流動", "身心療癒"],
+                keywordsRev: ["失衡衝突", "極端思維", "缺乏配合", "雜亂無序", "能量消耗"],
+                descriptionUp: "天使立於水陸交界，專注地將聖杯中的生命之水雙向傾倒。這代表內外能量的優雅整合、心智的澄澈與不偏不倚的療癒智慧。",
+                descriptionRev: "逆位代表生活節奏失調、走極端的偏頗立場，或者是團隊協作發生摩擦。這是一則重組內在秩序、重新建立和諧健康作息的警鐘。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="tem-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#tem-g)"/><path d="M25 40 Q50 20 75 40 M25 40 L50 110 L75 40" fill="none" stroke="#c5a85c" stroke-width="1.5"/><circle cx="35" cy="55" r="6" fill="none" stroke="#c5a85c" stroke-width="1"/><circle cx="65" cy="85" r="6" fill="none" stroke="#c5a85c" stroke-width="1"/><path d="M38 58 Q50 70 62 82" stroke="#c5a85c" stroke-dasharray="2 2"/></svg>`
+            },
+            {
+                id: 15,
+                name: "惡魔",
+                eng: "The Devil",
+                keywordsUp: ["束縛", "物質慾望", "執念", "陰暗面", "成癮關係"],
+                keywordsRev: ["醒悟解脫", "重獲自由", "破除幻覺", "靈魂覺醒", "直面陰影"],
+                descriptionUp: "惡魔在王座上俯視，凡人被寬鬆鐵鍊相繫。這警示著人正臣服於內心的成癮、金錢物慾或是不理智的狂熱執念中，受困於作繭自縛的幻影。",
+                descriptionRev: "逆位標誌著覺醒之日臨近。您正驚訝地發覺禁錮鎖鏈其實非常寬鬆，有能力主動破除幻影，重新奪回靈魂主導權與真正的自由。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="dev-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#dc2626" stop-opacity="0.4"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#dev-g)"/><path d="M40 30 L50 15 L60 30 M30 35 L50 25 L70 35" fill="none" stroke="#c5a85c" stroke-width="1.5"/><rect x="35" y="65" width="30" height="30" fill="none" stroke="#c5a85c" stroke-width="2"/><path d="M20 95 L50 65 L80 95" stroke="#c5a85c" stroke-width="1.5"/><circle cx="50" cy="50" r="10" fill="none" stroke="#c5a85c" stroke-width="1.5"/><polygon points="50,42 53,52 44,46 56,46 47,52" fill="#c5a85c"/></svg>`
+            },
+            {
+                id: 16,
+                name: "高塔",
+                eng: "The Tower",
+                keywordsUp: ["驟變", "幻滅", "結構崩潰", "啟示", "痛苦但解脫"],
+                keywordsRev: ["勉強逃脫", "逃避清算", "緩慢瓦解", "內在重建", "抗拒真理"],
+                descriptionUp: "雷電擊中高塔，冠冕墜落。代表外在脆弱、虛偽的安全堡壘因外部衝擊瞬間崩塌，雖過程震撼，卻以暴烈的方式粉碎了長期蒙蔽您的謊言。",
+                descriptionRev: "逆位暗示您正痛苦地勉強避開了全面性的爆發，但內在系統依然搖搖欲墜，這意味著不要粉飾太平，及早主動清理沉痾才是上策。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="tow-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f97316" stop-opacity="0.4"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#tow-g)"/><path d="M35 120 L40 40 L60 40 L65 120 Z" fill="none" stroke="#c5a85c" stroke-width="2"/><path d="M40 40 Q50 30 60 40" stroke="#c5a85c" stroke-width="2"/><path d="M50 10 L45 30 L55 35 L50 55" stroke="#eab308" stroke-width="2" fill="none"/><line x1="42" y1="70" x2="46" y2="74" stroke="#c5a85c" stroke-width="2"/><line x1="58" y1="90" x2="54" y2="94" stroke="#c5a85c" stroke-width="2"/></svg>`
+            },
+            {
+                id: 17,
+                name: "星星",
+                eng: "The Star",
+                keywordsUp: ["希望", "寧靜", "內在靈性", "指引", "宇宙祝福"],
+                keywordsRev: ["灰心失望", "不安全感", "信心動搖", "迷失", "精神疲憊"],
+                descriptionUp: "黑夜之中，一盞璀璨巨星在夜空中高懸，女子傾倒池水灌溉大地。這代表狂風暴雨過後的寧靜希望、完全的身心洗滌，以及來自宇宙的永恆護佑。",
+                descriptionRev: "逆位代表信心暫時受阻，陷入沮喪、懷疑自我的迷惘泥淖。這不是希望消逝了，而是繁星被夜霾阻隔，提醒您重新喚醒心底最初的火苗。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="star-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#star-g)"/><path d="M50 20 L55 35 L70 40 L55 45 L50 60 L45 45 L30 40 L45 35 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/><circle cx="20" cy="30" r="1.5" fill="#f3f4f6"/><circle cx="80" cy="35" r="2" fill="#f3f4f6"/><circle cx="75" cy="80" r="1.5" fill="#f3f4f6"/><path d="M30 110 C40 100, 60 100, 70 110" fill="none" stroke="#c5a85c" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 18,
+                name: "月亮",
+                eng: "The Moon",
+                keywordsUp: ["恐懼焦慮", "幻影", "本能直覺", "不安", "潛在的危險"],
+                keywordsRev: ["真相大白", "戰勝恐懼", "迷霧消散", "直覺驗證", "自我覺醒"],
+                descriptionUp: "荒野上惡狼與家犬對月長嘯，龍蝦從暗水中爬出。月亮象徵潛意识深處的焦慮恐懼、未知的神祕幻影，提醒您在昏暗不明時更需依靠直覺警惕。",
+                descriptionRev: "逆位象徵籠罩心頭的迷霧與疑慮正被太陽金光驅散，潛在的陰謀或隱藏的誤會真相大白，焦慮不安感退去，生活正步入清晰安穩之路。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="moon-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#moon-g)"/><path d="M50 30 A 20 20 0 1 0 70 50 A 15 15 0 1 1 50 30 Z" fill="none" stroke="#c5a85c" stroke-width="2"/><line x1="15" y1="120" x2="35" y2="70" stroke="#c5a85c" stroke-width="1.5"/><line x1="85" y1="120" x2="65" y2="70" stroke="#c5a85c" stroke-width="1.5"/><path d="M30 135 Q50 120 70 135" fill="none" stroke="#c5a85c" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 19,
+                name: "太陽",
+                eng: "The Sun",
+                keywordsUp: ["光明成功", "純真喜悅", "活力四射", "幸福", "全然明晰"],
+                keywordsRev: ["短暫受阻", "熱情受打擊", "自負過頭", "延遲的成功", "迷茫"],
+                descriptionUp: "燦爛太陽光耀萬物，純真孩童騎在白馬上。這代表絕對的光明、成功、旺盛的生命力、澄澈與無可挑剔的幸福，是塔羅牌中極其吉慶的存在。",
+                descriptionRev: "逆位暗示雖然最終好運不變，但眼前可能面臨熱情受打擊、前進進度短暫延遲的局勢，或是提醒您要提防因一時得意忘形而滋生的驕傲自大。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="sun-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fca5a5" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#sun-g)"/><circle cx="50" cy="65" r="20" fill="none" stroke="#c5a85c" stroke-width="2"/><path d="M50 35 L50 25 M50 95 L50 105 M20 65 L10 65 M80 65 L90 65 M28 43 L21 36 M72 87 L79 94 M28 87 L21 94 M72 43 L79 36" stroke="#c5a85c" stroke-width="1.5"/><path d="M42 60 Q50 56 58 60 M40 73 Q50 82 60 73" stroke="#c5a85c" stroke-width="1"/></svg>`
+            },
+            {
+                id: 20,
+                name: "審判",
+                eng: "Judgement",
+                keywordsUp: ["召喚", "重生", "重大抉擇", "因果了結", "深刻覺醒"],
+                keywordsRev: ["拒絕召喚", "自責後悔", "懷疑逃避", "拖延清算", "錯失良機"],
+                descriptionUp: "天使在天際吹響金黃號角，靈魂紛紛自死寂中醒來。這代表命運神聖的召喚已到來，是一次深刻的靈性覺醒、過往因果善惡的終極清算與了結。",
+                descriptionRev: "逆位代表您正因恐懼而刻意忽視內心的靈魂召喚，沈溺在自責、後悔的悔恨泥淖中。請勿逃避生活不可逆的轉折點，勇敢面對新生。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="jud-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f472b6" stop-opacity="0.3"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#jud-g)"/><path d="M50 20 L50 80" stroke="#c5a85c" stroke-width="1.5"/><path d="M50 35 L30 50 L50 65 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/><path d="M25 110 L25 125 M75 110 L75 125 M50 105 L50 125" stroke="#c5a85c" stroke-width="2"/><circle cx="50" cy="20" r="4" fill="#c5a85c"/></svg>`
+            },
+            {
+                id: 21,
+                name: "世界",
+                eng: "The World",
+                keywordsUp: ["圓滿", "完成階段", "旅程終點", "和諧一體", "世界大同"],
+                keywordsRev: ["不完美結束", "中途夭折", "缺乏成就感", "停滯遲滯", "尚未準備好"],
+                descriptionUp: "舞者身披絲帶在永恆的花環桂冠中輕盈旋轉，被四大神獸所環抱。象徵靈魂歷險的完美大圓滿、和諧統一，旅程終點與新篇章的順暢交接。",
+                descriptionRev: "逆位警示著事情可能面臨未竟全功的遺憾結局，或是缺少了一塊拼圖、缺乏內在成就感。這是一條督促您補足細節再迎向圓滿的提醒。",
+                svg: `<svg viewBox="0 0 100 150" class="w-full h-full"><defs><radialGradient id="world-g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#10b981" stop-opacity="0.4"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#world-g)"/><ellipse cx="50" cy="75" rx="25" ry="40" fill="none" stroke="#c5a85c" stroke-width="2"/><path d="M50 50 L45 75 L55 75 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/><path d="M50 75 L45 100 L55 100 Z" fill="none" stroke="#c5a85c" stroke-width="1.5"/><circle cx="20" cy="30" r="4" fill="none" stroke="#c5a85c"/><circle cx="80" cy="30" r="4" fill="none" stroke="#c5a85c"/><circle cx="20" cy="120" r="4" fill="none" stroke="#c5a85c"/><circle cx="80" cy="120" r="4" fill="none" stroke="#c5a85c"/></svg>`
+            }
+        ];
+
+        // SPREADS CONFIGURATION
+        const SPREADS = {
+            single: {
+                title: "單牌指引 (每日運勢)",
+                desc: "靜下心來，讓直覺帶領您抽取唯一的一張牌，獲得當下宇宙對您的直球指引。",
+                slots: [
+                    { label: "指引/今日能量", role: "解讀您當前面臨的核心主題與宇宙啟示" }
+                ]
+            },
+            three: {
+                title: "時間之流三牌陣",
+                desc: "深入探析您的過去因果、當前現狀與即將演變的未來走向。",
+                slots: [
+                    { label: "Ⅰ. 過去 (Past)", role: "揭示此問題的歷史因緣與過往潜意识基礎" },
+                    { label: "Ⅱ. 現在 (Present)", role: "反映您當下最真實的情境、考驗與焦點" },
+                    { label: "Ⅲ. 未來 (Future)", role: "指出若維持當前軌跡，未來的發展脈絡" }
+                ]
+            },
+            love: {
+                title: "星河之戀親密牌陣",
+                desc: "專為愛戀雙方打造。洞悉雙方的心靈寫照與未來關係的進化途徑。",
+                slots: [
+                    { label: "Ⅰ. 您的心境 (You)", role: "代表您在親密關係中的自我投射與內心深層渴望" },
+                    { label: "Ⅱ. 對方投射 (Partner)", role: "折射出對方心底真實的想法、考量與盲點" },
+                    { label: "Ⅲ. 關係未來 (Outcome)", role: "兩股能量交織後，這段情感關係的演進趨向" }
+                ]
+            },
+            career: {
+                title: "啟星事業發展牌陣",
+                desc: "在職場或人生追求中迷失方向？本牌陣為您解析現狀、尋找絆腳石並提供致勝良策。",
+                slots: [
+                    { label: "Ⅰ. 職業現狀", role: "您當前的工作狀態、內外在阻礙與環境能量" },
+                    { label: "Ⅱ. 面臨障礙", role: "直接橫亙在您晉升、突破之前的關鍵盲點 or 瓶頸" },
+                    { label: "Ⅲ. 行動建議", role: "宇宙賦予您最為實用的破局、顯化與解圍指引" }
+                ]
+            }
+        };
+
+        // --- WEB AUDIO API SYNTHESIZER (Pachelbel's Canon in D) ---
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicInterval = null;
+        let tickCount = 0;
+        let delayNode = null;
+        let delayFeedback = null;
+        let masterGain = null;
+        let compressor = null;
+
+        // Pachelbel's Canon in D major progression: D - A - Bm - F#m - G - D - G - A
+        const CANON_CHORDS = [
+            { bass: 73.42,  melody: 369.99, notes: [146.83, 185.00, 220.00, 293.66] }, // D Major (F#4 melody)
+            { bass: 55.00,  melody: 329.63, notes: [110.00, 164.81, 220.00, 277.18] }, // A Major (E4 melody)
+            { bass: 61.74,  melody: 293.66, notes: [123.47, 146.83, 185.00, 246.94] }, // B Minor (D4 melody)
+            { bass: 46.25,  melody: 277.18, notes: [92.50,  138.59, 185.00, 220.00] }, // F# Minor (C#4 melody)
+            { bass: 49.00,  melody: 246.94, notes: [98.00,  123.47, 146.83, 196.00] }, // G Major (B3 melody)
+            { bass: 73.42,  melody: 220.00, notes: [146.83, 185.00, 220.00, 293.66] }, // D Major (A3 melody)
+            { bass: 49.00,  melody: 246.94, notes: [98.00,  123.47, 146.83, 196.00] }, // G Major (B3 melody)
+            { bass: 55.00,  melody: 277.18, notes: [110.00, 164.81, 220.00, 277.18] }  // A Major (C#4 melody)
+        ];
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Create a master dynamics compressor to avoid clipping distortion at high gain levels
+                compressor = audioCtx.createDynamicsCompressor();
+                compressor.threshold.setValueAtTime(-10, audioCtx.currentTime);
+                compressor.knee.setValueAtTime(24, audioCtx.currentTime);
+                compressor.ratio.setValueAtTime(15, audioCtx.currentTime);
+                compressor.attack.setValueAtTime(0.003, audioCtx.currentTime);
+                compressor.release.setValueAtTime(0.2, audioCtx.currentTime);
+                compressor.connect(audioCtx.destination);
+
+                // Create Master Gain node to amplify all synthesized audio
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(3.2, audioCtx.currentTime); 
+                masterGain.connect(compressor);
+                
+                // Build feedback delay for echoes
+                delayNode = audioCtx.createDelay();
+                delayFeedback = audioCtx.createGain();
+                
+                delayNode.delayTime.value = 0.6; // 600ms delay time
+                delayFeedback.gain.value = 0.52; // feedback
+                
+                delayNode.connect(delayFeedback);
+                delayFeedback.connect(delayNode);
+                delayNode.connect(masterGain); 
+            }
+        }
+
+        // Play a crystal chime
+        function playChime(freq = 440, type = 'sine', duration = 1.5) {
+            if (!audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                if (freq === 440) {
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.1);
+                }
+                
+                gain.gain.setValueAtTime(0.45, audioCtx.currentTime); 
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(masterGain || audioCtx.destination);
+                if (delayNode) {
+                    gain.connect(delayNode); 
+                }
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.warn("Audio error:", e);
+            }
+        }
+
+        // Play sliding card sound
+        function playSlideSound() {
+            if (!audioCtx) return;
+            try {
+                const bufferSize = audioCtx.sampleRate * 0.2;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+                
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 400;
+                filter.Q.value = 1.5;
+                
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.22, audioCtx.currentTime); 
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain || audioCtx.destination);
+                
+                noise.start();
+            } catch (e) {}
+        }
+
+        // Play one beat of Canon in D
+        function playCanonTick() {
+            if (!audioCtx || !isMusicPlaying) return;
+
+            const totalBeatsInProgression = 64; 
+            const currentBeat = tickCount % totalBeatsInProgression;
+            const chordIndex = Math.floor(currentBeat / 8);
+            const chordBeat = currentBeat % 8; 
+            
+            const chord = CANON_CHORDS[chordIndex];
+
+            // 1. Warm Ambient Bass Line
+            if (chordBeat === 0) {
+                try {
+                    const bassOsc = audioCtx.createOscillator();
+                    const bassGain = audioCtx.createGain();
+                    
+                    bassOsc.type = 'triangle'; 
+                    bassOsc.frequency.setValueAtTime(chord.bass, audioCtx.currentTime);
+                    
+                    bassGain.gain.setValueAtTime(0, audioCtx.currentTime);
+                    bassGain.gain.linearRampToValueAtTime(0.75, audioCtx.currentTime + 0.5); 
+                    bassGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 3.9); 
+                    
+                    bassOsc.connect(bassGain);
+                    bassGain.connect(masterGain || audioCtx.destination);
+                    
+                    bassOsc.start();
+                    bassOsc.stop(audioCtx.currentTime + 4.0);
+                } catch(e) {}
+
+                // 2. Melody
+                try {
+                    const melOsc = audioCtx.createOscillator();
+                    const melGain = audioCtx.createGain();
+                    
+                    melOsc.type = 'sine'; 
+                    melOsc.frequency.setValueAtTime(chord.melody, audioCtx.currentTime);
+                    
+                    const vibrato = audioCtx.createOscillator();
+                    const vibratoGain = audioCtx.createGain();
+                    vibrato.frequency.value = 5.5; 
+                    vibratoGain.gain.value = 1.8; 
+                    vibrato.connect(vibratoGain);
+                    vibratoGain.connect(melOsc.frequency);
+                    vibrato.start();
+                    
+                    melGain.gain.setValueAtTime(0, audioCtx.currentTime);
+                    melGain.gain.linearRampToValueAtTime(0.65, audioCtx.currentTime + 0.3); 
+                    melGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 3.5);
+                    
+                    melOsc.connect(melGain);
+                    melGain.connect(masterGain || audioCtx.destination);
+                    if (delayNode) {
+                        melGain.connect(delayNode); 
+                    }
+                    
+                    melOsc.start();
+                    melOsc.stop(audioCtx.currentTime + 3.8);
+                    setTimeout(() => { vibrato.stop(); }, 3800);
+                } catch(e) {}
+            }
+
+            // 3. Cosmic Arpeggiator
+            if (chordBeat % 2 === 0) {
+                try {
+                    const noteIndex = chordBeat / 2;
+                    const freq = chord.notes[noteIndex];
+                    
+                    const pluckOsc = audioCtx.createOscillator();
+                    const pluckGain = audioCtx.createGain();
+                    
+                    pluckOsc.type = 'sine';
+                    pluckOsc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    
+                    pluckGain.gain.setValueAtTime(0, audioCtx.currentTime);
+                    pluckGain.gain.linearRampToValueAtTime(0.5, audioCtx.currentTime + 0.05); 
+                    pluckGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8); 
+                    
+                    pluckOsc.connect(pluckGain);
+                    pluckGain.connect(masterGain || audioCtx.destination);
+                    if (delayNode) {
+                        pluckGain.connect(delayNode); 
+                    }
+                    
+                    pluckOsc.start();
+                    pluckOsc.stop(audioCtx.currentTime + 2.0);
+                } catch(e) {}
+            }
+
+            tickCount++;
+        }
+
+        function toggleMusic() {
+            initAudio();
+            const icon = document.getElementById('music-icon');
+            
+            if (isMusicPlaying) {
+                if (musicInterval) {
+                    clearInterval(musicInterval);
+                    musicInterval = null;
+                }
+                isMusicPlaying = false;
+                icon.className = "fa-solid fa-volume-xmark text-lg";
+            } else {
+                audioCtx.resume();
+                try {
+                    tickCount = 0;
+                    playCanonTick();
+                    musicInterval = setInterval(playCanonTick, 500);
+                    
+                    isMusicPlaying = true;
+                    icon.className = "fa-solid fa-volume-high text-lg text-yellow-400";
+                    
+                    playChime(587.33, 'sine', 2.0); 
+                } catch (e) {
+                    console.error("Failed to start canon sequencer:", e);
+                }
+            }
+        }
+
+        // STATE MANAGEMENT
+        let currentSpreadKey = null;
+        let isShuffled = false;
+        let drawnCards = []; 
+
+        window.onload = function () {
+            initStarsCanvas();
+            loadEncyclopedia();
+            renderJournal();
+        };
+
+        // --- STARFIELD CANVAS RENDERER ---
+        function initStarsCanvas() {
+            const canvas = document.getElementById('starfield');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            for (let i = 0; i < 90; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * Math.random() * height,
+                    r: Math.random() * 1.5,
+                    alpha: Math.random(),
+                    speed: 0.005 + Math.random() * 0.015
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = "rgba(13, 11, 24, 0.25)";
+                
+                for (let i = 0; i < stars.length; i++) {
+                    let s = stars[i];
+                    s.alpha += s.speed;
+                    if (s.alpha > 1 || s.alpha < 0) {
+                        s.speed = -s.speed;
+                    }
+                    ctx.fillStyle = `rgba(197, 168, 92, ${Math.max(0.2, s.alpha)})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.strokeStyle = "rgba(139, 92, 246, 0.03)";
+                ctx.lineWidth = 0.5;
+                for (let i = 0; i < stars.length; i++) {
+                    for (let j = i + 1; j < stars.length; j++) {
+                        let dist = Math.hypot(stars[i].x - stars[j].x, stars[i].y - stars[j].y);
+                        if (dist < 110) {
+                            ctx.beginPath();
+                            ctx.moveTo(stars[i].x, stars[i].y);
+                            ctx.lineTo(stars[j].x, stars[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // TAB SWITCHER
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            
+            document.querySelectorAll('nav button').forEach(el => {
+                el.classList.remove('text-[#c5a85c]', 'bg-purple-950/40', 'border', 'border-[#c5a85c]/40', 'shadow-sm');
+                el.classList.add('text-gray-300');
+            });
+            const activeBtn = document.getElementById('nav-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-300');
+                activeBtn.classList.add('text-[#c5a85c]', 'bg-purple-950/40', 'border', 'border-[#c5a85c]/40', 'shadow-sm');
+            }
+            
+            if (tabId === 'main') {
+                resetDivination();
+            }
+            playChime(600, 'sine', 0.5);
+        }
+
+        // --- DIVINATION ENGINE ---
+        function selectSpread(spreadKey) {
+            currentSpreadKey = spreadKey;
+            const spread = SPREADS[spreadKey];
+            
+            document.getElementById('spread-selector').classList.add('hidden');
+            document.getElementById('divination-deck').classList.remove('hidden');
+            
+            document.getElementById('current-spread-title').innerText = spread.title;
+            document.getElementById('current-spread-desc').innerText = spread.desc;
+            
+            isShuffled = false;
+            drawnCards = [];
+            document.getElementById('deck-action-status').innerText = "※ 閉上雙眼並在腦中默念心事，完成後點擊下方的「儀式性洗牌」";
+            document.getElementById('deck-shuffle-pile').classList.remove('hidden');
+            document.getElementById('deck-draw-fan').classList.add('hidden');
+            
+            const shuffleBtn = document.getElementById('btn-shuffle');
+            shuffleBtn.classList.remove('hidden');
+            shuffleBtn.disabled = false;
+            shuffleBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-2"></i>開始神秘洗牌';
+            
+            document.getElementById('deck-instruction').innerText = "點擊洗牌鈕啟動塔羅磁場重整。洗牌後方可進行抽牌。";
+            
+            playChime(350, 'sine', 1);
+        }
+
+        function resetDivination() {
+            currentSpreadKey = null;
+            isShuffled = false;
+            drawnCards = [];
+            
+            document.getElementById('spread-selector').classList.remove('hidden');
+            document.getElementById('divination-deck').classList.add('hidden');
+            document.getElementById('divination-result').classList.add('hidden');
+            document.getElementById('journal-save-status').classList.add('hidden');
+        }
+
+        // Perform magic shuffle
+        function performShuffle() {
+            initAudio();
+            const leftCard = document.getElementById('shuffle-card-l');
+            const rightCard = document.getElementById('shuffle-card-r');
+            const btn = document.getElementById('btn-shuffle');
+            
+            btn.disabled = true;
+            btn.innerText = "重新排列宇宙能量中...";
+            
+            leftCard.classList.add('animate-shuffle-left');
+            rightCard.classList.add('animate-shuffle-right');
+            playChime(220, 'triangle', 0.8);
+            
+            let shuffleCount = 0;
+            const interval = setInterval(() => {
+                playSlideSound();
+                shuffleCount++;
+                if (shuffleCount >= 3) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        leftCard.classList.remove('animate-shuffle-left');
+                        rightCard.classList.remove('animate-shuffle-right');
+                        revealFan();
+                    }, 500);
+                }
+            }, 800);
+        }
+
+        // Show card fan to select cards from
+        function revealFan() {
+            isShuffled = true;
+            document.getElementById('deck-shuffle-pile').classList.add('hidden');
+            document.getElementById('btn-shuffle').classList.add('hidden');
+            document.getElementById('deck-instruction').innerText = "宇宙通路已連結，請用心挑選卡片。";
+            
+            const fan = document.getElementById('deck-draw-fan');
+            fan.innerHTML = '';
+            fan.classList.remove('hidden');
+            fan.classList.add('flex');
+            
+            for (let i = 0; i < 22; i++) {
+                const card = document.createElement('div');
+                card.className = "w-14 h-24 md:w-20 md:h-36 bg-gradient-to-br from-[#0a0515] to-[#010003] border border-[#06b6d4]/40 rounded-lg cursor-pointer transition-all duration-300 relative shadow-lg flex-shrink-0 flex items-center justify-center overflow-hidden card-sparking-glow hover-cyber-glow";
+                card.onclick = () => drawCard(i, card);
+                
+                card.innerHTML = `
+                    <div class="shimmer-sweep"></div>
+                    <div class="absolute inset-1 border border-dotted border-[#06b6d4]/20 rounded flex items-center justify-center bg-[#010003]/80">
+                        <span class="text-xs text-[#06b6d4]/60"><i class="fa-solid fa-moon animate-pulse"></i></span>
+                    </div>
+                    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                        <div class="absolute top-2 right-2 text-[8px] text-cyan-400 animate-spark-twinkle sparkle-fast"><i class="fa-solid fa-star"></i></div>
+                        <div class="absolute bottom-2 left-2 text-[8px] text-pink-500 animate-spark-twinkle sparkle-slow"><i class="fa-solid fa-star"></i></div>
+                        <div class="absolute top-3 left-3 text-[5px] text-purple-400 animate-spark-twinkle"><i class="fa-solid fa-sparkles"></i></div>
+                        <div class="absolute bottom-4 right-3 text-[6px] text-cyan-300 animate-spark-twinkle sparkle-fast"><i class="fa-solid fa-sparkles"></i></div>
+                    </div>
+                `;
+                fan.appendChild(card);
+            }
+            
+            const spread = SPREADS[currentSpreadKey];
+            document.getElementById('deck-action-status').innerText = `※ 請點選 ${spread.slots.length} 張卡牌，解鎖星海之門的指引。`;
+            playChime(440, 'sine', 1.2);
+        }
+
+        // DRAW INDIVIDUAL CARD FROM FAN
+        function drawCard(cardIndex, cardDOM) {
+            const spread = SPREADS[currentSpreadKey];
+            const neededCards = spread.slots.length;
+            
+            if (drawnCards.length >= neededCards) return;
+            if (cardDOM.classList.contains('opacity-20')) return;
+            
+            // Pressed Glow State Feedback
+            cardDOM.classList.add('opacity-20', 'pointer-events-none', 'pressed-active-glow');
+            playSlideSound();
+            
+            let availableCards = TAROT_CARDS.filter(c => !drawnCards.some(drawn => drawn.id === c.id));
+            let randomSelection = availableCards[Math.floor(Math.random() * availableCards.length)];
+            
+            let isUpright = Math.random() > 0.3;
+            
+            drawnCards.push({
+                ...randomSelection,
+                isUpright: isUpright,
+                slotIndex: drawnCards.length
+            });
+            
+            playChime(300 + drawnCards.length * 100, 'sine', 0.5);
+            
+            const left = neededCards - drawnCards.length;
+            if (left > 0) {
+                document.getElementById('deck-action-status').innerText = `※ 已挑選 ${drawnCards.length} 張。還需要再抽取 ${left} 張以開啟神諭。`;
+            } else {
+                document.getElementById('deck-action-status').innerText = `※ 命運交響已契合！正在打開星寰通道...`;
+                setTimeout(revealReadingResult, 1000);
+            }
+        }
+
+        // REVEAL RESULT PANEL AND ANIMATED BOARD
+        function revealReadingResult() {
+            document.getElementById('divination-deck').classList.add('hidden');
+            document.getElementById('divination-result').classList.remove('hidden');
+            
+            window.scrollTo({ top: 100, behavior: 'smooth' });
+            
+            const board = document.getElementById('spread-board');
+            board.innerHTML = '';
+            
+            const spread = SPREADS[currentSpreadKey];
+            
+            drawnCards.forEach((drawn, i) => {
+                const slot = spread.slots[i];
+                
+                const cardContainer = document.createElement('div');
+                cardContainer.className = "flex flex-col items-center w-48 md:w-56 mb-6";
+                
+                const flipWrapper = document.createElement('div');
+                flipWrapper.className = "perspective-1000 w-44 h-72 cursor-pointer relative mb-4";
+                flipWrapper.onclick = () => performSingleFlip(flipWrapper, i);
+                
+                const cardInner = document.createElement('div');
+                cardInner.className = "transform-style-3d transition-transform duration-700 w-full h-full relative";
+                
+                const backHTML = `
+                    <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-[#0c0418] to-black border-2 border-[#06b6d4] rounded-xl flex items-center justify-center p-2 shadow-2xl card-sparking-glow hover-cyber-glow">
+                        <div class="shimmer-sweep"></div>
+                        <div class="absolute inset-1.5 border-2 border-dashed border-[#06b6d4]/30 rounded-lg flex flex-col items-center justify-center bg-black/90">
+                            <span class="text-3xl neon-text-cyan text-[#06b6d4] mb-2"><i class="fa-solid fa-moon animate-spin" style="animation-duration: 20s"></i></span>
+                            <span class="text-[9px] text-[#06b6d4]/80 font-orbitron tracking-widest uppercase">UNLOCK GATE</span>
+                        </div>
+                        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                            <div class="absolute top-3 right-3 text-[8px] text-cyan-400 animate-spark-twinkle sparkle-fast"><i class="fa-solid fa-star"></i></div>
+                            <div class="absolute bottom-3 left-3 text-[8px] text-pink-500 animate-spark-twinkle sparkle-slow"><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                `;
+                
+                const rotationStyle = drawn.isUpright ? "" : "rotate-180";
+                const directionLabel = drawn.isUpright ? "正位 | UPRIGHT" : "逆位 | REVERSED";
+                const directionColor = drawn.isUpright ? "text-cyan-400 neon-text-cyan" : "text-pink-500 neon-text-magenta";
+                
+                const frontHTML = `
+                    <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-b from-[#0c0316] to-black border-2 border-[#06b6d4] rounded-xl p-3 flex flex-col justify-between shadow-2xl overflow-hidden card-sparking-glow hover-cyber-glow">
+                        <div class="shimmer-sweep"></div>
+                        <div class="text-center text-[9px] text-[#06b6d4] font-orbitron tracking-wider border-b border-cyan-950 pb-1 uppercase">
+                            ${drawn.eng}
+                        </div>
+                        <div class="flex-grow w-full h-2/3 flex items-center justify-center my-2 transform ${rotationStyle}">
+                            ${drawn.svg}
+                        </div>
+                        <div class="text-center border-t border-cyan-950 pt-1.5">
+                            <h4 class="text-sm font-bold text-white tracking-wide font-orbitron">${drawn.name}</h4>
+                            <p class="text-[9px] font-semibold ${directionColor} mt-0.5 tracking-widest">${directionLabel}</p>
+                        </div>
+                        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                            <div class="absolute top-2 left-2 text-[6px] text-cyan-400 animate-spark-twinkle"><i class="fa-solid fa-sparkles"></i></div>
+                            <div class="absolute top-5 right-2 text-[7px] text-pink-500 animate-spark-twinkle sparkle-fast"><i class="fa-solid fa-star"></i></div>
+                            <div class="absolute bottom-10 left-3 text-[5px] text-purple-400 animate-spark-twinkle sparkle-slow"><i class="fa-solid fa-sparkles"></i></div>
+                            <div class="absolute bottom-2 right-2 text-[8px] text-cyan-300 animate-spark-twinkle"><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                `;
+                
+                cardInner.innerHTML = backHTML + frontHTML;
+                flipWrapper.appendChild(cardInner);
+                
+                cardContainer.appendChild(flipWrapper);
+                
+                const titleBlock = document.createElement('div');
+                titleBlock.className = "text-center";
+                titleBlock.innerHTML = `
+                    <span class="text-xs text-cyan-400 uppercase tracking-widest font-orbitron font-bold neon-text-cyan">${slot.label}</span>
+                    <p class="text-xs text-gray-400 mt-1 px-2 leading-tight">${slot.role}</p>
+                `;
+                cardContainer.appendChild(titleBlock);
+                
+                board.appendChild(cardContainer);
+            });
+            
+            const interpList = document.getElementById('interpretation-cards-list');
+            interpList.innerHTML = '';
+            
+            drawnCards.forEach((drawn, i) => {
+                const slot = spread.slots[i];
+                const directionLabel = drawn.isUpright ? "正位" : "逆位";
+                const directionColor = drawn.isUpright ? "text-emerald-400" : "text-amber-500";
+                const keywords = drawn.isUpright ? drawn.keywordsUp : drawn.keywordsRev;
+                const desc = drawn.isUpright ? drawn.descriptionUp : drawn.descriptionRev;
+                
+                const section = document.createElement('div');
+                section.className = "border border-purple-950/80 bg-purple-950/10 rounded-xl p-5 md:p-6 shadow-sm";
+                section.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-950/80 pb-3 mb-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-lg md:text-xl font-bold text-[#c5a85c]">${slot.label}</span>
+                            <span class="text-gray-400">⟶</span>
+                            <span class="text-base md:text-lg font-bold text-white">${drawn.name} (${drawn.eng})</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-purple-950 text-[#c5a85c] border border-[#c5a85c]/30 font-semibold ${directionColor}">${directionLabel}</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            ${keywords.map(kw => `<span class="text-xs px-2.5 py-1 rounded-full bg-purple-950/50 border border-purple-900/30 text-purple-300 font-medium"># ${kw}</span>`).join('')}
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed">${desc}</p>
+                    </div>
+                `;
+                interpList.appendChild(section);
+            });
+            
+            // Trigger automatic cascading card flip with glowing animation
+            setTimeout(() => {
+                const wrappers = board.querySelectorAll('.perspective-1000');
+                wrappers.forEach((w, index) => {
+                    setTimeout(() => {
+                        const inner = w.querySelector('.transform-style-3d');
+                        if (!inner.classList.contains('rotate-y-180-reverse')) {
+                            inner.classList.add('rotate-y-180-reverse');
+                            
+                            // Activate glowing state automatically on reveal
+                            const frontFace = inner.querySelector('.rotate-y-180');
+                            if (frontFace) frontFace.classList.add('pressed-active-glow');
+                            
+                            playChime(500 + index * 150, 'sine', 1);
+                        }
+                    }, index * 400);
+                });
+            }, 600);
+        }
+
+        // INTERACTIVE CLICK RE-FLIP WITH RADIANT GLOW FEEDBACK
+        function performSingleFlip(dom, idx) {
+            const inner = dom.querySelector('.transform-style-3d');
+            const frontFace = inner.querySelector('.rotate-y-180');
+            const backFace = inner.querySelector('.backface-hidden:not(.rotate-y-180)');
+
+            if (inner.classList.contains('rotate-y-180-reverse')) {
+                inner.classList.remove('rotate-y-180-reverse');
+                
+                // Toggle glows
+                if (frontFace) frontFace.classList.remove('pressed-active-glow');
+                if (backFace) backFace.classList.add('pressed-active-glow');
+                
+                playChime(350, 'sine', 0.5);
+            } else {
+                inner.classList.add('rotate-y-180-reverse');
+                
+                // Toggle glows
+                if (backFace) backFace.classList.remove('pressed-active-glow');
+                if (frontFace) frontFace.classList.add('pressed-active-glow');
+                
+                playChime(500 + idx * 100, 'sine', 0.8);
+            }
+        }
+
+        // --- TAROT ENCYCLOPEDIA LOAD & BROWSER ---
+        function loadEncyclopedia() {
+            const grid = document.getElementById('encyclopedia-grid');
+            grid.innerHTML = '';
+            
+            TAROT_CARDS.forEach((card) => {
+                const el = document.createElement('div');
+                el.className = "bg-[#0c0818]/80 border border-purple-900/40 rounded-xl p-3 flex flex-col justify-between items-center cursor-pointer transition-all duration-300 h-[230px] shadow-md hover-cyber-glow";
+                el.onclick = () => openEncyclopediaModal(card);
+                
+                el.innerHTML = `
+                    <div class="w-full text-center text-[9px] text-[#c5a85c]/75 font-cinzel border-b border-purple-950 pb-1">
+                        NO. ${card.id}
+                    </div>
+                    <div class="w-16 h-28 my-2 transform">
+                        ${card.svg}
+                    </div>
+                    <div class="text-center w-full">
+                        <h4 class="text-xs font-bold text-white">${card.name}</h4>
+                        <p class="text-[9px] text-gray-500 font-cinzel mt-0.5">${card.eng}</p>
+                    </div>
+                `;
+                grid.appendChild(el);
+            });
+        }
+
+        function openEncyclopediaModal(card) {
+            const modal = document.getElementById('encyclopedia-modal');
+            const content = document.getElementById('encyclopedia-modal-content');
+            
+            content.innerHTML = `
+                <div class="w-48 h-80 bg-black border-2 border-[#c5a85c] rounded-2xl p-4 flex flex-col justify-between shadow-xl pressed-active-glow">
+                    <div class="text-center text-[10px] text-[#c5a85c] font-cinzel tracking-wider border-b border-purple-950 pb-1">
+                        ${card.eng}
+                    </div>
+                    <div class="flex-grow w-full h-2/3 flex items-center justify-center my-3">
+                        ${card.svg}
+                    </div>
+                    <div class="text-center border-t border-purple-950 pt-2">
+                        <h4 class="text-lg font-bold text-white tracking-wide">${card.name}</h4>
+                        <p class="text-[11px] text-[#c5a85c] font-cinzel tracking-widest uppercase">THE ARCANA</p>
+                    </div>
+                </div>
+                <div class="flex-grow text-left space-y-6">
+                    <div>
+                        <span class="text-xs text-[#c5a85c] tracking-widest font-cinzel uppercase">Card Information</span>
+                        <h3 class="text-3xl font-bold text-white mt-1">${card.name} <span class="text-lg font-normal text-gray-400 font-cinzel">${card.eng}</span></h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-emerald-950/20 border border-emerald-900/30 rounded-xl p-4">
+                            <span class="text-xs text-emerald-400 font-bold block mb-2"><i class="fa-solid fa-compass"></i> 正位 (Upright)</span>
+                            <div class="flex flex-wrap gap-1 mb-2">
+                                ${card.keywordsUp.map(kw => `<span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-medium">${kw}</span>`).join('')}
+                            </div>
+                            <p class="text-xs text-gray-300 leading-relaxed">${card.descriptionUp}</p>
+                        </div>
+
+                        <div class="bg-amber-950/20 border border-amber-900/30 rounded-xl p-4">
+                            <span class="text-xs text-amber-500 font-bold block mb-2"><i class="fa-solid fa-compass rotate-180 inline-block"></i> 逆位 (Reversed)</span>
+                            <div class="flex flex-wrap gap-1 mb-2">
+                                ${card.keywordsRev.map(kw => `<span class="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-300 font-medium">${kw}</span>`).join('')}
+                            </div>
+                            <p class="text-xs text-gray-300 leading-relaxed">${card.descriptionRev}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            playChime(700, 'sine', 0.5);
+        }
+
+        function closeEncyclopediaModal() {
+            document.getElementById('encyclopedia-modal').classList.add('hidden');
+            playChime(400, 'sine', 0.3);
+        }
+
+        // --- JOURNAL & HISTORIC RECORDS STORAGE ---
+        function getJournal() {
+            try {
+                return JSON.parse(localStorage.getItem('aetheria_tarot_journal')) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCurrentReading() {
+            const questionInput = document.getElementById('journal-question');
+            const noteInput = document.getElementById('journal-note');
+            
+            const question = questionInput.value.trim() || "未設定明確問題";
+            const note = noteInput.value.trim() || "";
+            
+            const journal = getJournal();
+            const record = {
+                id: Date.now(),
+                date: new Date().toLocaleString('zh-TW', { hour12: false }),
+                spreadKey: currentSpreadKey,
+                spreadTitle: SPREADS[currentSpreadKey].title,
+                question: question,
+                note: note,
+                cards: drawnCards.map(c => ({
+                    id: c.id,
+                    name: c.name,
+                    eng: c.eng,
+                    isUpright: c.isUpright
+                }))
+            };
+            
+            journal.unshift(record); 
+            localStorage.setItem('aetheria_tarot_journal', JSON.stringify(journal));
+            
+            const status = document.getElementById('journal-save-status');
+            status.classList.remove('hidden');
+            playChime(880, 'sine', 1);
+            
+            questionInput.value = '';
+            noteInput.value = '';
+            
+            renderJournal();
+        }
+
+        function renderJournal() {
+            const list = document.getElementById('journal-list');
+            const counter = document.getElementById('journal-count');
+            const journal = getJournal();
+            
+            counter.innerText = `共 ${journal.length} 篇占卜記錄`;
+            
+            if (journal.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-16 bg-[#0c0818]/40 border border-purple-950/40 rounded-2xl">
+                        <p class="text-gray-500 text-sm"><i class="fa-solid fa-snowflake text-4xl mb-4 block text-purple-900/40"></i>目前尚無任何占卜日記。</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            list.innerHTML = '';
+            journal.forEach((item) => {
+                const el = document.createElement('div');
+                el.className = "bg-[#0c0818]/90 border border-purple-950/60 rounded-2xl p-5 md:p-6 shadow-md hover:border-[#c5a85c]/40 transition";
+                
+                const cardChips = item.cards.map(c => {
+                    const directionLabel = c.isUpright ? "正" : "逆";
+                    const color = c.isUpright ? "text-emerald-400 bg-emerald-950/20" : "text-amber-500 bg-amber-950/20";
+                    return `<span class="inline-flex items-center text-xs px-2.5 py-1 rounded border border-purple-950/80 mr-2 mb-2 ${color}">${c.name} (${directionLabel})</span>`;
+                }).join('');
+
+                el.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-start gap-2 mb-3 border-b border-purple-950/40 pb-2">
+                        <div>
+                            <span class="text-[10px] text-purple-400 font-cinzel tracking-widest">${item.date}</span>
+                            <span class="mx-2 text-gray-600">|</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-purple-950 text-[#c5a85c] border border-purple-900/30">${item.spreadTitle}</span>
+                        </div>
+                        <button onclick="deleteJournalRecord(${item.id})" class="text-gray-500 hover:text-red-400 text-xs transition">
+                            <i class="fa-solid fa-trash"></i> 刪除
+                        </button>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="text-sm font-semibold text-white"><span class="text-[#c5a85c]">問：</span>${item.question}</h4>
+                        ${item.note ? `<p class="text-xs text-gray-400 italic bg-purple-950/5 p-2 rounded border-l-2 border-purple-900">筆記：${item.note}</p>` : ''}
+                        <div class="pt-2 flex flex-wrap">
+                            ${cardChips}
+                        </div>
+                    </div>
+                `;
+                list.appendChild(el);
+            });
+        }
+
+        function deleteJournalRecord(recordId) {
+            let journal = getJournal();
+            journal = journal.filter(r => r.id !== recordId);
+            localStorage.setItem('aetheria_tarot_journal', JSON.stringify(journal));
+            playChime(300, 'triangle', 0.2);
+            renderJournal();
+        }
+
+        function clearJournal() {
+            localStorage.removeItem('aetheria_tarot_journal');
+            playChime(200, 'triangle', 0.5);
+            renderJournal();
+        }
+    </script>
+</body>
+</html>
