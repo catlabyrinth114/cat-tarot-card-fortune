@@ -669,7 +669,7 @@
         const SPREADS = {
             single: {
                 title: "單牌指引 (每日運勢)",
-                desc: "靜下心來，讓直覺帶領您抽取唯一的一張牌，獲得當下宇宙對您的直球指引。",
+                desc: "靜下心來，讓直覺帶領您抽取唯一的一張牌，獲得當下宇宙對您的直覺指引。",
                 slots: [
                     { label: "指引/今日能量", role: "解讀您當前面臨的核心主題與宇宙啟示" }
                 ]
@@ -703,7 +703,7 @@
             }
         };
 
-        // --- WEB AUDIO API SYNTHESIZER (Pachelbel's Canon in D) ---
+        // --- SOFT MAGICAL WEB AUDIO SYNTHESIZER ---
         let audioCtx = null;
         let isMusicPlaying = false;
         let musicInterval = null;
@@ -713,16 +713,16 @@
         let masterGain = null;
         let compressor = null;
 
-        // Pachelbel's Canon in D major progression: D - A - Bm - F#m - G - D - G - A
+        // Soft romantic progression: Dm - Bb - C - Am - Gm - Dm - C - A
         const CANON_CHORDS = [
-            { bass: 73.42,  melody: 369.99, notes: [146.83, 185.00, 220.00, 293.66] }, // D Major (F#4 melody)
-            { bass: 55.00,  melody: 329.63, notes: [110.00, 164.81, 220.00, 277.18] }, // A Major (E4 melody)
-            { bass: 61.74,  melody: 293.66, notes: [123.47, 146.83, 185.00, 246.94] }, // B Minor (D4 melody)
-            { bass: 46.25,  melody: 277.18, notes: [92.50,  138.59, 185.00, 220.00] }, // F# Minor (C#4 melody)
-            { bass: 49.00,  melody: 246.94, notes: [98.00,  123.47, 146.83, 196.00] }, // G Major (B3 melody)
-            { bass: 73.42,  melody: 220.00, notes: [146.83, 185.00, 220.00, 293.66] }, // D Major (A3 melody)
-            { bass: 49.00,  melody: 246.94, notes: [98.00,  123.47, 146.83, 196.00] }, // G Major (B3 melody)
-            { bass: 55.00,  melody: 277.18, notes: [110.00, 164.81, 220.00, 277.18] }  // A Major (C#4 melody)
+            { bass: 73.42,  melody: 293.66, notes: [146.83, 174.61, 220.00, 293.66] }, // D Minor
+            { bass: 58.27,  melody: 349.23, notes: [116.54, 146.83, 174.61, 233.08] }, // B-flat Major
+            { bass: 65.41,  melody: 261.63, notes: [130.81, 164.81, 196.00, 261.63] }, // C Major
+            { bass: 55.00,  melody: 220.00, notes: [110.00, 130.81, 164.81, 220.00] }, // A Minor
+            { bass: 98.00,  melody: 196.00, notes: [98.00, 116.54, 146.83, 196.00] }, // G Minor
+            { bass: 73.42,  melody: 293.66, notes: [146.83, 174.61, 220.00, 293.66] }, // D Minor
+            { bass: 65.41,  melody: 261.63, notes: [130.81, 164.81, 196.00, 261.63] }, // C Major
+            { bass: 55.00,  melody: 220.00, notes: [110.00, 138.59, 164.81, 220.00] }  // A Major
         ];
 
         function initAudio() {
@@ -731,24 +731,24 @@
                 
                 // Create a master dynamics compressor to avoid clipping distortion at high gain levels
                 compressor = audioCtx.createDynamicsCompressor();
-                compressor.threshold.setValueAtTime(-10, audioCtx.currentTime);
-                compressor.knee.setValueAtTime(24, audioCtx.currentTime);
-                compressor.ratio.setValueAtTime(15, audioCtx.currentTime);
+                compressor.threshold.setValueAtTime(-24, audioCtx.currentTime);
+                compressor.knee.setValueAtTime(30, audioCtx.currentTime);
+                compressor.ratio.setValueAtTime(6, audioCtx.currentTime);
                 compressor.attack.setValueAtTime(0.003, audioCtx.currentTime);
                 compressor.release.setValueAtTime(0.2, audioCtx.currentTime);
                 compressor.connect(audioCtx.destination);
 
                 // Create Master Gain node to amplify all synthesized audio
                 masterGain = audioCtx.createGain();
-                masterGain.gain.setValueAtTime(3.2, audioCtx.currentTime); 
+                masterGain.gain.setValueAtTime(0.75, audioCtx.currentTime);
                 masterGain.connect(compressor);
                 
                 // Build feedback delay for echoes
                 delayNode = audioCtx.createDelay();
                 delayFeedback = audioCtx.createGain();
                 
-                delayNode.delayTime.value = 0.6; // 600ms delay time
-                delayFeedback.gain.value = 0.52; // feedback
+                delayNode.delayTime.value = 0.8; // long, dreamy echo
+                delayFeedback.gain.value = 0.28;
                 
                 delayNode.connect(delayFeedback);
                 delayFeedback.connect(delayNode);
@@ -762,24 +762,40 @@
             try {
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
+                const shimmer = audioCtx.createOscillator();
+                const shimmerGain = audioCtx.createGain();
+                const lowPass = audioCtx.createBiquadFilter();
                 
                 osc.type = type;
                 osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                if (freq === 440) {
-                    osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.1);
-                }
+                osc.frequency.exponentialRampToValueAtTime(freq * 0.995, audioCtx.currentTime + duration);
+
+                shimmer.type = 'sine';
+                shimmer.frequency.setValueAtTime(freq * 2.01, audioCtx.currentTime);
                 
-                gain.gain.setValueAtTime(0.45, audioCtx.currentTime); 
+                gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.08);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                shimmerGain.gain.setValueAtTime(0.028, audioCtx.currentTime);
+                shimmerGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration * 0.7);
+
+                lowPass.type = 'lowpass';
+                lowPass.frequency.value = 2400;
+                lowPass.Q.value = 0.7;
                 
                 osc.connect(gain);
-                gain.connect(masterGain || audioCtx.destination);
+                shimmer.connect(shimmerGain);
+                gain.connect(lowPass);
+                shimmerGain.connect(lowPass);
+                lowPass.connect(masterGain || audioCtx.destination);
                 if (delayNode) {
-                    gain.connect(delayNode); 
+                    lowPass.connect(delayNode);
                 }
                 
                 osc.start();
                 osc.stop(audioCtx.currentTime + duration);
+                shimmer.start();
+                shimmer.stop(audioCtx.currentTime + duration);
             } catch (e) {
                 console.warn("Audio error:", e);
             }
@@ -804,8 +820,8 @@
                 filter.Q.value = 1.5;
                 
                 const gain = audioCtx.createGain();
-                gain.gain.setValueAtTime(0.22, audioCtx.currentTime); 
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.004, audioCtx.currentTime + 0.24);
                 
                 noise.connect(filter);
                 filter.connect(gain);
@@ -815,7 +831,7 @@
             } catch (e) {}
         }
 
-        // Play one beat of Canon in D
+        // Play one beat of the romantic, mystical progression
         function playCanonTick() {
             if (!audioCtx || !isMusicPlaying) return;
 
@@ -836,7 +852,7 @@
                     bassOsc.frequency.setValueAtTime(chord.bass, audioCtx.currentTime);
                     
                     bassGain.gain.setValueAtTime(0, audioCtx.currentTime);
-                    bassGain.gain.linearRampToValueAtTime(0.75, audioCtx.currentTime + 0.5); 
+                    bassGain.gain.linearRampToValueAtTime(0.32, audioCtx.currentTime + 0.8);
                     bassGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 3.9); 
                     
                     bassOsc.connect(bassGain);
@@ -856,14 +872,14 @@
                     
                     const vibrato = audioCtx.createOscillator();
                     const vibratoGain = audioCtx.createGain();
-                    vibrato.frequency.value = 5.5; 
-                    vibratoGain.gain.value = 1.8; 
+                    vibrato.frequency.value = 4.2;
+                    vibratoGain.gain.value = 1.2;
                     vibrato.connect(vibratoGain);
                     vibratoGain.connect(melOsc.frequency);
                     vibrato.start();
                     
                     melGain.gain.setValueAtTime(0, audioCtx.currentTime);
-                    melGain.gain.linearRampToValueAtTime(0.65, audioCtx.currentTime + 0.3); 
+                    melGain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.6);
                     melGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 3.5);
                     
                     melOsc.connect(melGain);
@@ -891,7 +907,7 @@
                     pluckOsc.frequency.setValueAtTime(freq, audioCtx.currentTime);
                     
                     pluckGain.gain.setValueAtTime(0, audioCtx.currentTime);
-                    pluckGain.gain.linearRampToValueAtTime(0.5, audioCtx.currentTime + 0.05); 
+                    pluckGain.gain.linearRampToValueAtTime(0.22, audioCtx.currentTime + 0.12);
                     pluckGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8); 
                     
                     pluckOsc.connect(pluckGain);
@@ -924,7 +940,7 @@
                 try {
                     tickCount = 0;
                     playCanonTick();
-                    musicInterval = setInterval(playCanonTick, 500);
+                    musicInterval = setInterval(playCanonTick, 650);
                     
                     isMusicPlaying = true;
                     icon.className = "fa-solid fa-volume-high text-lg text-yellow-400";
